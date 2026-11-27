@@ -9,7 +9,7 @@ module
 # Palomar submissions
 
 Root module of the `Palomar` library, which collects the submission surfaces for the
-[Palomar registry](https://palomar-registry.org): one directory per registered result, each
+[Palomar registry](https://palomar-registry.org): one directory per entry, each
 holding a `Challenge` module (the audited statements), a `Solution` module (the proofs,
 drawn from the development in `Discretization/` and `BasicResults/`), a `comparator.json`
 and a `formalization.yaml`.
@@ -29,7 +29,10 @@ built from the glob `Palomar.+`.
 This library is deliberately absent from `defaultTargets`, so a plain `lake build` behaves
 exactly as it does without it. Build these modules with `lake build Palomar`.
 
-## Registered results
+## Entries
+
+`Palomar/BSS/` is registered as PALOMAR-2026-10-14-000002, version 1, checked at commit
+`209d4bf`. The other four entries are ready for submission.
 
 * `Palomar/BSS/`: the sparsification theorem of Batson, Spielman and Srivastava, the
   two-sided frame bound for a family whose Gram matrix is the identity and for finitely

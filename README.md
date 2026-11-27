@@ -271,7 +271,7 @@ the general ones at the top level;
 `\lean` links at this repository, order its dependency graph, let it zoom and give every
 result with dependencies its Uses button.
 `Palomar/` holds the registry submissions, one directory per entry: a `Challenge` module
-states the registered theorems on Mathlib alone, with `sorry` in place of the proofs as
+states the advertised theorems on Mathlib alone, with `sorry` in place of the proofs as
 the registry format requires, and a `Solution` module proves them from the development.
 Build it separately with `lake build Palomar`.
 
