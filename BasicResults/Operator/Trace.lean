@@ -246,7 +246,8 @@ theorem traceAlong_nonneg (e : HilbertBasis κ ℂ H) {T : H →L[ℂ] H} (hT : 
 The trace of a positive operator is the squared Hilbert–Schmidt norm of its square root, and
 the passage from an operator to its adjoint leaves that quantity unchanged.  Here a double
 series has to be rearranged; doing it in `ℝ≥0∞`, where every sum is defined and
-`ENNReal.tsum_comm` is unconditional, avoids any summability hypothesis. -/
+interchanging two summations (`tsum_comm`) is unconditional, avoids any summability
+hypothesis. -/
 
 /-- Summability of a nonnegative family, read off from its sum in `ℝ≥0∞`
 (`ENNReal.summable_toReal`). -/
@@ -274,7 +275,7 @@ theorem tsum_ofReal_norm_sq_adjoint_of_basis {κ' : Type*} (e : HilbertBasis κ 
   calc ∑' k, ENNReal.ofReal (‖S (e k)‖ ^ 2)
       = ∑' k, ∑' j, ENNReal.ofReal (‖⟪e' j, S (e k)⟫_ℂ‖ ^ 2) :=
         tsum_congr fun k => (tsum_ofReal_norm_sq_inner e' (S (e k))).symm
-    _ = ∑' j, ∑' k, ENNReal.ofReal (‖⟪e' j, S (e k)⟫_ℂ‖ ^ 2) := ENNReal.tsum_comm
+    _ = ∑' j, ∑' k, ENNReal.ofReal (‖⟪e' j, S (e k)⟫_ℂ‖ ^ 2) := tsum_comm
     _ = ∑' j, ∑' k, ENNReal.ofReal (‖⟪e k, ContinuousLinearMap.adjoint S (e' j)⟫_ℂ‖ ^ 2) := by
         refine tsum_congr fun j => tsum_congr fun k => ?_
         rw [← ContinuousLinearMap.adjoint_inner_left, norm_inner_symm]

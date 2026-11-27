@@ -111,7 +111,7 @@ variable [Countable κ]
 supremum of its finite partial sums. -/
 theorem aemeasurable_tsum_ofReal_norm_sq (hb : ∀ k, MemLp (fun x => b x k) 2 μ) :
     AEMeasurable (fun x => ∑' k, ENNReal.ofReal (‖b x k‖ ^ 2)) μ := by
-  simp_rw [ENNReal.tsum_eq_iSup_sum]
+  simp_rw [tsum_eq_iSup_sum]
   exact .iSup fun s => Finset.aemeasurable_fun_sum s fun k _ => aemeasurable_ofReal_norm_sq hb k
 
 /-- **Tonelli for the square sum**: the integral of `∑_k |b_k|²` is `∑_k ‖b_k‖²_{L₂}`. -/

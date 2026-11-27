@@ -105,7 +105,7 @@ theorem trace_inv_add_smul_vecMulVec {A : Matrix n n 𝕜} (hA : A.IsHermitian)
   rw [inv_add_smul_vecMulVec hA hdet a t ht, trace_sub, trace_smul, smul_eq_mul,
     trace_vecMulVec, dotProduct_mulVec_self_star hA.inv]
 
-omit [DecidableEq n] in
+omit [Fintype n] [DecidableEq n] in
 /-- Adding a nonnegative multiple of a rank-one matrix preserves positive definiteness. -/
 theorem PosDef.add_smul_vecMulVec {A : Matrix n n 𝕜} (hA : A.PosDef) (a : n → 𝕜) {w : ℝ}
     (hw : 0 ≤ w) : (A + w • vecMulVec a (star a)).PosDef :=

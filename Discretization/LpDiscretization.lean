@@ -171,7 +171,7 @@ variable {Ω : Type*} [MeasurableSpace Ω]
 theorem isProbabilityMeasure_half_add (μ ϱ : Measure Ω) [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ϱ] : IsProbabilityMeasure ((2 : ℝ≥0∞)⁻¹ • (μ + ϱ)) := by
   constructor
-  rw [Measure.smul_apply, Measure.add_apply, measure_univ, measure_univ, smul_eq_mul,
+  rw [smul_apply, add_apply, measure_univ, measure_univ, smul_eq_mul,
     one_add_one_eq_two, ENNReal.inv_mul_cancel (by simp) (by simp)]
 
 /-- **Integration against the equal mixture** `(μ + ϱ)/2` is the mean of the two integrals. -/

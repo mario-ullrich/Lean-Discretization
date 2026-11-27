@@ -56,8 +56,8 @@ theorem isProbabilityMeasure_designMeasure {n : ℕ} (x : Fin n → Ω) {w : Fin
     (hw : ∀ k, 0 ≤ w k) (hw1 : ∑ k, w k = 1) :
     IsProbabilityMeasure (designMeasure x w) := by
   constructor
-  rw [designMeasure, Measure.coe_finsetSum]
-  simp only [Finset.sum_apply, Measure.coe_smul, Pi.smul_apply, smul_eq_mul,
+  rw [designMeasure, FunLike.coe_sum]
+  simp only [Finset.sum_apply, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul,
     Measure.dirac_apply_of_mem (Set.mem_univ _), mul_one]
   rw [← ENNReal.ofReal_sum_of_nonneg fun k _ => hw k, hw1, ENNReal.ofReal_one]
 
@@ -67,7 +67,7 @@ theorem integral_designMeasure {E : Type*} [NormedAddCommGroup E] [NormedSpace �
     (hf : StronglyMeasurable f) :
     ∫ y, f y ∂(designMeasure x w) = ∑ k, w k • f (x k) := by
   rw [designMeasure, integral_finsetSum_measure fun k _ =>
-    (integrable_dirac' hf (by simp [enorm_lt_top])).smul_measure ENNReal.ofReal_ne_top]
+    (integrable_dirac' hf (by simp)).smul_measure ENNReal.ofReal_ne_top]
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [integral_smul_measure, integral_dirac' f _ hf, ENNReal.toReal_ofReal (hw k)]
 

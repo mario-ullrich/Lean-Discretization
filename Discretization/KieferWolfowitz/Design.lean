@@ -57,6 +57,7 @@ noncomputable def designGram (a : Ω → ι → ℂ) {n : ℕ} (x : Fin n → Ω
     Matrix ι ι ℂ :=
   ∑ k, w k • vecMulVec (a (x k)) (star (a (x k)))
 
+omit [Fintype ι] in
 /-- A Gram matrix with nonnegative weights is positive semidefinite, being a nonnegative
 combination of the positive semidefinite rank-one matrices `a(xₖ) a(xₖ)*`. -/
 theorem designGram_posSemidef (a : Ω → ι → ℂ) {n : ℕ} (x : Fin n → Ω) {w : Fin n → ℝ}
