@@ -74,7 +74,18 @@ sources:
     note: >-
       Canad. J. Math. 12 (1960), 363–366. The origin of the measure that is thinned here.
 
-related_formalizations: []
+related_formalizations:
+  - id: "PALOMAR-2026-11-27-000081"
+    relationship: "builds-on"
+    note: >-
+      The Kiefer–Wolfowitz theorem, registered from the same repository. Its measure, on an
+      arbitrary set and on a compact domain with ε = 0, is where the proof starts.
+  - id: "PALOMAR-2026-11-27-000087"
+    relationship: "builds-on"
+    note: >-
+      One-sided discretization of L_p norms with equal weights, registered from the same
+      repository. Its lower bound with equal weights thins the Kiefer–Wolfowitz measure to
+      n points.
 
 status:
   scope: >-
