@@ -354,9 +354,12 @@ the family lies in `ℓ²`, and positive weights with
 `(1 - √((m-1)/n))² • I ≤ ∑ᵢ wᵢ a(xᵢ) a(xᵢ)*`  and
 `∑ᵢ wᵢ |∑_k c̄_k b_k(xᵢ)|² ≤ (1 + √((M-1)/n))² Λ ‖c‖²`  for every `c ∈ ℓ²(κ)`.
 
-Nothing pointwise is assumed.  The proof restricts the measure space to a measurable set of
-full measure on which the values lie in `ℓ²` (`exists_measurableSet_mem_l2`) and applies
-`bss_generalized_of_mem_l2` there, so the points are chosen inside that set. -/
+For `M < 1`, `Real.sqrt` of the negative number `(M-1)/n` is `0` and the upper constant is
+`Λ`; taking `M Λ = ∑_k ‖b_k‖²` for `Λ`, which is always admissible, gives the smaller
+constant `M Λ`.  Nothing pointwise is assumed.  The proof restricts the measure space to a
+measurable set of full measure on which the values lie in `ℓ²`
+(`exists_measurableSet_mem_l2`) and applies `bss_generalized_of_mem_l2` there, so the points
+are chosen inside that set. -/
 theorem bss_generalized [Nonempty ι] [Nonempty κ]
     {a : Ω → ι → ℂ} (ha : ∀ k, MemLp (fun x => a x k) 2 μ) (hI : (gram a μ).PosDef)
     (hb : ∀ k, MemLp (fun x => b x k) 2 μ) (htr : Summable fun k => ∫ x, ‖b x k‖ ^ 2 ∂μ)

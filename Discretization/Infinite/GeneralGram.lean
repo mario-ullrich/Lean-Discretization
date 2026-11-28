@@ -56,9 +56,12 @@ square-integrable, with values in a nonzero separable Hilbert space.  Let
 `(1 - √((m-1)/n))² • I ≤ ∑ᵢ wᵢ a(xᵢ) a(xᵢ)*`  and
 `∑ᵢ wᵢ b(xᵢ) b(xᵢ)* ≼ (1 + √((M-1)/n))² Λ • 1`.
 
-Positivity of `J` and the finiteness of its trace follow from its definition.  The two
-hypotheses on `J` can be checked on `b`: `J ≤ Λ • 1` is the Bessel-type bound
-`∫ |⟪u, b⟫|² dμ ≤ Λ ‖u‖²` (`ContinuousLinearMap.integral_rankOne_self_le_iff`), and
+For `M < 1`, `Real.sqrt` of the negative number `(M-1)/n` is `0` and the upper constant is
+`Λ`; taking `M Λ = Tr J` for `Λ`, admissible by `ContinuousLinearMap.le_traceAlong_smul_one`,
+gives the smaller constant `M Λ`.  Positivity of `J` and the finiteness of its trace follow
+from its definition.  The two hypotheses on `J` can be checked on `b`: `J ≤ Λ • 1` is the
+Bessel-type bound `∫ |⟪u, b⟫|² dμ ≤ Λ ‖u‖²`
+(`ContinuousLinearMap.integral_rankOne_self_le_iff`), and
 injectivity says that `⟪u, b(·)⟫ = 0` almost everywhere only for `u = 0`
 (`ContinuousLinearMap.integral_rankOne_self_injective_iff`). -/
 theorem bss_generalized [Nonempty ι] [TopologicalSpace.SeparableSpace H] [Nontrivial H]

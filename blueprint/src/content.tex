@@ -24,7 +24,11 @@ is a matrix, so the family $a$ has the \emph{Gram matrix} $G(a)$, in Lean
 \texttt{Discretization.gram}. For $\Lambda > 0$ with $G(b) \preceq \Lambda \cdot 1$, the
 number $M = \Tr G(b) / \Lambda$ is the \emph{effective dimension} of $G(b)$ relative to
 $\Lambda$; it is at most $\dim H$, and much smaller as soon as the eigenvalues of $G(b)$
-decay.
+decay. Square roots of negative numbers are read as $0$, as for \texttt{Real.sqrt} in Lean,
+so for $M < 1$, that is $\Lambda > \Tr G(b)$, the upper bounds below hold with the constant
+$\Lambda$. Since $G(b) \preceq \Tr G(b) \cdot 1$, the choice $\Lambda = \Tr G(b)$ is always
+admissible; it has $M = 1$ and gives the smaller constant $\Tr G(b) = M \Lambda$. The range
+$M \geq 1$ therefore carries the whole content.
 
 The following theorem is Theorem 3 of Chkifa, Dolbeault, Krieg and Ullrich~\cite{CDKU}, for
 a second family with values in a separable Hilbert space. Its first bound is their factor
@@ -40,7 +44,8 @@ square-integrable in every coordinate with $I = G(a) = \int_\Omega a(x) a(x)^* \
 positive definite, let $b : \Omega \to H$ be square-integrable, and let
 $J = G(b) = \int_\Omega b(x) b(x)^* \, d\mu(x)$ be its Gram operator; assume that $J$ is
 injective. Let $\Lambda > 0$ satisfy $J \preceq \Lambda \cdot 1$, and put $m = \#\iota$ and
-$M = \int_\Omega \|b(x)\|^2 \, d\mu(x) / \Lambda$. Then for every $n \geq m$ there are points
+$M = \int_\Omega \|b(x)\|^2 \, d\mu(x) / \Lambda$, with $\sqrt{t} = 0$ for $t < 0$. Then for
+every $n \geq m$ there are points
 $x_1, \dots, x_n \in \Omega$ and weights $w_1, \dots, w_n > 0$ with
 \[
   \Bigl(1 - \sqrt{\tfrac{m-1}{n}}\Bigr)^2 \cdot I
@@ -143,7 +148,8 @@ continuous, let $K$ be its reproducing kernel, and assume
 $\int_\Omega K(x, x) \, d\mu(x) < \infty$. Let
 $\Lambda > 0$ satisfy $\int_\Omega |g|^2 \, d\mu \leq \Lambda \|g\|_H^2$ for every
 $g \in H$, and assume that the only $g \in H$ vanishing almost everywhere is $g = 0$. Put
-$m = \#\iota$ and $M = \int_\Omega K(x, x) \, d\mu(x) / \Lambda$. Then for every $n \geq m$
+$m = \#\iota$ and $M = \int_\Omega K(x, x) \, d\mu(x) / \Lambda$, with $\sqrt{t} = 0$ for
+$t < 0$. Then for every $n \geq m$
 there are points $x_1, \dots, x_n \in \Omega$ and weights $w_1, \dots, w_n > 0$ with
 \[
   \Bigl(1 - \sqrt{\tfrac{m-1}{n}}\Bigr)^2 \int_\Omega |f|^2 \, d\mu
@@ -1157,7 +1163,7 @@ this read-off is proved once for every upper state,
 \texttt{Discretization/Parameters.lean}.
 \end{proof}
 
-For $s = \sqrt{(M-1)/n}$ one has $n s^2 + 1 = M$, and $s \geq 1/n$ is the condition
+For $s = \sqrt{(M-1)/n}$ and $M \geq 1$ one has $n s^2 + 1 = M$, and $s \geq 1/n$ is the condition
 $M \geq 1 + 1/n$; the lemma is stated in $s$ because its proof never unfolds the square
 root.
 
@@ -1248,7 +1254,8 @@ By \Cref{lem:gram-operator}(a) and \Cref{lem:gram-operator-trace}(a), $J$ is pos
 of finite trace with
 $\Tr J = \int_\Omega \|b\|^2 \, d\mu = M \Lambda$, so the upper potential and verifier of
 \Cref{def:upper-potential} are defined. Put $r = \sqrt{(m-1)/n}$, so that
-$n r^2 + 1 = m$, and for $M \geq 1$ put $s = \sqrt{(M-1)/n}$, so that $n s^2 + 1 = M$.
+$n r^2 + 1 = m$, and put $s = \sqrt{(M-1)/n}$, so that $n s^2 + 1 = M$ for $M \geq 1$ and
+$s = 0$ for $M < 1$.
 
 Case $m \geq 2$, $M \geq 1 + 1/n$ (\texttt{Discretization.bss\_generalized\_of\_gram\_eq\_one}),
 the potential argument. Put
@@ -1283,8 +1290,8 @@ matrix, with \Cref{lem:lower-barrier}, and the lower bound is
 $w_i U(x_i) \leq 1$, that is $w_i \|b(x_i)\|^2 \leq \Tr J / n$. Summing over the $n$
 points and using \Cref{lem:rank-one-updates}(c) gives
 $\sum_i w_i \, b(x_i) b(x_i)^* \preceq \Tr J \cdot 1 = M \Lambda \cdot 1$, and
-$M \leq 1 + 1/n$ forces $s = \sqrt{(M-1)/n} \leq 1/n$ and hence
-$M = 1 + n s^2 \leq 1 + s \leq (1+s)^2$.
+$M \leq (1+s)^2$: for $M \leq 1$ because $s \geq 0$, and otherwise $M \leq 1 + 1/n$ forces
+$s \leq 1/n$ and hence $M = 1 + n s^2 \leq 1 + s \leq (1+s)^2$.
 
 Case $m = 1$, $M \leq 1 + 1/n$
 (\texttt{Discretization.bss\_generalized\_of\_unique\_of\_small\_dim}). Both verifiers are

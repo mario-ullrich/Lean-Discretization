@@ -44,6 +44,11 @@ dimension of `H`. That is what makes the theorem applicable to infinite-dimensio
 and it is why the constants beat those obtainable from the Kadison–Singer theorem. For a
 finite second family `b : Ω → ℂ^κ` with Gram matrix `J` the same holds with `M = Tr J / Λ`.
 
+Here and below `√` is `Real.sqrt`, which is `0` on negative numbers. `M < 1` means `Λ > Tr J`,
+and then `√((M-1)/n) = 0` and the upper constant is `Λ`. Since `J ≼ Tr J · 1` always holds,
+`Λ = Tr J` is admissible; it has `M = 1` and gives the smaller constant `Tr J = M Λ`. The range
+`M ≥ 1` therefore carries the whole content.
+
 Read through quadratic forms, with the kernel sections of a reproducing kernel Hilbert space
 as second family, the theorem becomes the discretization of the `L₂`-norm. Let `H` be a
 nonzero separable Hilbert space of measurable functions on `Ω` on which every point
@@ -121,7 +126,9 @@ with
 `∑ wᵢ b(xᵢ) b(xᵢ)* ≤ (1 + √((M-1)/n))² Λ • 1`.
 
 The first bound is the Loewner form of the paper's `(1 - √((m-1)/n))² λ_min(I)`.  There is
-no side condition beyond `n ≥ m`. -/
+no side condition beyond `n ≥ m`.  For `M < 1`, `Real.sqrt` of the negative number
+`(M-1)/n` is `0` and the upper constant is `Λ`; taking `M Λ` for `Λ`, which is always
+admissible, gives the smaller constant `M Λ`. -/
 theorem bss_generalized [Nonempty ι] [Nonempty κ]
     {J : Matrix κ κ ℂ} (hJ : J.PosDef) {Λ : ℝ} (hΛ : 0 < Λ)
     (hJΛ : J ≤ Λ • (1 : Matrix κ κ ℂ)) {a : Ω → ι → ℂ} {b : Ω → κ → ℂ}
@@ -150,7 +157,9 @@ and bound the weighted sum for every function in the span of the second family f
 
 where `c` is the coefficient vector of `g`.  If the second family is an orthonormal basis of
 a reproducing kernel Hilbert space `H`, then the coefficient norm on the right is the
-`H`-norm of `g`, and `Λ` bounds the squared norm of the embedding `H → L₂`. -/
+`H`-norm of `g`, and `Λ` bounds the squared norm of the embedding `H → L₂`.  For `M < 1`,
+`Real.sqrt` of the negative number `(M-1)/n` is `0` and the upper constant is `Λ`; taking
+`M Λ` for `Λ`, which is always admissible, gives the smaller constant `M Λ`. -/
 theorem exists_discretization [Nonempty ι] [Nonempty κ]
     {J : Matrix κ κ ℂ} (hJ : J.PosDef) {Λ : ℝ} (hΛ : 0 < Λ)
     (hJΛ : J ≤ Λ • (1 : Matrix κ κ ℂ)) {a : Ω → ι → ℂ} {b : Ω → κ → ℂ}
@@ -197,7 +206,9 @@ positive weights with
 
 the first in the matrix order and the second in the order of operators.  The number of
 points is the same as for a finite second family, because it is governed by the effective
-dimension and not by the size of the family. -/
+dimension and not by the size of the family.  For `M < 1`, `Real.sqrt` of the negative
+number `(M-1)/n` is `0` and the upper constant is `Λ`; taking `M Λ` for `Λ`, which is always
+admissible, gives the smaller constant `M Λ`. -/
 theorem bss_generalized [Nonempty ι] [TopologicalSpace.SeparableSpace H] [Nontrivial H]
     {Λ : ℝ} (hΛ : 0 < Λ) (hJΛ : J ≤ Λ • (1 : H →L[ℂ] H)) (hJinj : ∀ v, J v = 0 → v = 0)
     {a : Ω → ι → ℂ} {b : Ω → H}
@@ -257,7 +268,10 @@ with
 `(1 - √((m-1)/n))² ∫ |f|² dμ ≤ ∑ᵢ wᵢ |f(xᵢ)|²`  for every `f` in the span of `a`, and
 `∑ᵢ wᵢ |g(xᵢ)|² ≤ (1 + √((M-1)/n))² Λ ‖g‖²`  for every `g ∈ H`.
 
-The kernel appears through `K(x, x) = ‖kₓ‖²`, the squared norm of the kernel section. -/
+The kernel appears through `K(x, x) = ‖kₓ‖²`, the squared norm of the kernel section.  For
+`M < 1`, `Real.sqrt` of the negative number `(M-1)/n` is `0` and the upper constant is `Λ`;
+taking `M Λ = ∫ K(x, x) dμ` for `Λ`, which is always admissible, gives the smaller constant
+`M Λ`. -/
 theorem exists_discretization [Nonempty ι] [TopologicalSpace.SeparableSpace H] [Nontrivial H]
     (hmeas : ∀ f, AEStronglyMeasurable (φ f) μ)
     (hK : Integrable (fun x => ‖kernelSection φ hφ x‖ ^ 2) μ)

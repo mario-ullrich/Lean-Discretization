@@ -55,8 +55,11 @@ family stays a frame from below and `b` stays a frame from above, with bounds
 `(1 - √((m-1)/n))²` and `(1 + √((M-1)/n))² Λ`.  Here `m` is the size of the first family,
 `Λ` bounds the Gram operator `J = ∫ b(x) b(x)* dμ(x)`, and `M = Tr J / Λ` is its
 **effective dimension**, not a dimension of the space.  This is what makes the upper bound
-dimension-free.  A countable family `b(x) = (b_k(x))_k` and the kernel sections
-`b(x) = K(x, ·)` of a reproducing kernel Hilbert space are the two cases of interest.
+dimension-free.  `√` is `Real.sqrt`, which is `0` on negative numbers, so for `M < 1`, that
+is `Λ > Tr J`, the upper constant is `Λ`; since `J ≤ Tr J • 1`, the choice `Λ = Tr J` is
+admissible and gives the smaller constant `Tr J = M Λ`.  A countable family
+`b(x) = (b_k(x))_k` and the kernel sections `b(x) = K(x, ·)` of a reproducing kernel Hilbert
+space are the two cases of interest.
 
 The argument is the potential-function argument of Batson–Spielman–Srivastava in the form
 given by Chkifa, Dolbeault, Krieg and Ullrich.  Two matrices are carried along, a small one

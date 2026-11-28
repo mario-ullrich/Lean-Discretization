@@ -84,7 +84,11 @@ with values in a nonzero separable Hilbert space, with injective Gram operator
 `n ≥ m` there are `n` points and positive weights with
 
 `(1 - √((m-1)/n))² · ∫ |f|² dμ ≤ ∑ᵢ wᵢ |f(xᵢ)|²`  for every `f` in the span of `a`, and
-`∑ᵢ wᵢ |⟪u, b(xᵢ)⟫|² ≤ (1 + √((M-1)/n))² Λ · ‖u‖²`  for every `u ∈ H`. -/
+`∑ᵢ wᵢ |⟪u, b(xᵢ)⟫|² ≤ (1 + √((M-1)/n))² Λ · ‖u‖²`  for every `u ∈ H`.
+
+For `M < 1`, `Real.sqrt` of the negative number `(M-1)/n` is `0` and the upper constant is
+`Λ`; taking `M Λ = Tr J` for `Λ`, which is always admissible, gives the smaller constant
+`M Λ`. -/
 theorem exists_discretization [Nonempty ι] [TopologicalSpace.SeparableSpace H]
     [Nontrivial H] {Λ : ℝ} (hΛ : 0 < Λ) (hJΛ : J ≤ Λ • (1 : H →L[ℂ] H))
     (hJinj : ∀ v, J v = 0 → v = 0) {a : Ω → ι → ℂ} {b : Ω → H}

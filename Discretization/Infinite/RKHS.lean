@@ -41,7 +41,9 @@ for the norm of `H`,
 
 `∑ᵢ wᵢ |g(xᵢ)|² ≤ (1 + √((M-1)/n))² Λ ‖g‖²`   for every `g ∈ H`,
 
-together with the lower bound for the finite first family.  This is Corollary 4 of
+together with the lower bound for the finite first family; for `M < 1`, `Real.sqrt` of the
+negative number `(M-1)/n` is `0` and the upper constant is `Λ`, and taking `M Λ` for `Λ`,
+which is always admissible, gives the smaller constant `M Λ`.  This is Corollary 4 of
 Chkifa, Dolbeault, Krieg and Ullrich in the form of its title.  No basis of `H` and no
 singular value decomposition of the embedding enter the statement.
 -/
@@ -156,9 +158,11 @@ with
 `(1 - √((m-1)/n))² ∫ |f|² dμ ≤ ∑ᵢ wᵢ |f(xᵢ)|²`  for every `f` in the span of `a`, and
 `∑ᵢ wᵢ |g(xᵢ)|² ≤ (1 + √((M-1)/n))² Λ ‖g‖²`  for every `g ∈ H`.
 
-The kernel appears through `K(x, x) = ‖kₓ‖²` (`Discretization.RKHS.kernel_self`).  This is
-`Discretization.Infinite.exists_discretization` for the kernel sections `b(x) = kₓ`, whose
-coefficients `⟪f, kₓ⟫` have modulus `|f(x)|`. -/
+For `M < 1`, `Real.sqrt` of the negative number `(M-1)/n` is `0` and the upper constant is
+`Λ`; taking `M Λ = ∫ K(x, x) dμ` for `Λ`, which is always admissible, gives the smaller
+constant `M Λ`.  The kernel appears through `K(x, x) = ‖kₓ‖²`
+(`Discretization.RKHS.kernel_self`).  This is `Discretization.Infinite.exists_discretization`
+for the kernel sections `b(x) = kₓ`, whose coefficients `⟪f, kₓ⟫` have modulus `|f(x)|`. -/
 theorem exists_discretization [Nonempty ι] [TopologicalSpace.SeparableSpace H] [Nontrivial H]
     (hmeas : ∀ f, AEStronglyMeasurable (φ f) μ)
     (hK : Integrable (fun x => ‖kernelSection φ hφ x‖ ^ 2) μ)

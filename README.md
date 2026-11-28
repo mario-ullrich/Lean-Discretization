@@ -38,7 +38,10 @@ with
 ∑ wᵢ b(xᵢ) b(xᵢ)*      ≤  (1 + √((M-1)/n))² Λ • 1  (upper frame bound)
 ```
 
-in the Loewner order (`Discretization.Infinite.bss_generalized`). This is Theorem 3 of
+in the Loewner order (`Discretization.Infinite.bss_generalized`). Here `√` is `Real.sqrt`,
+which is `0` on negative numbers: for `M < 1`, that is `Λ > Tr J`, the upper constant is
+`Λ`. Since `J ≤ Tr J • 1`, the choice `Λ = Tr J` is always admissible and gives the smaller
+constant `Tr J = M Λ`, so the range `M ≥ 1` carries the whole content. This is Theorem 3 of
 [Chkifa, Dolbeault, Krieg and Ullrich](https://arxiv.org/abs/2602.18719). Both hypotheses
 on `J` are conditions on `b`: `J ≤ Λ • 1` says `∫ |⟪u, b⟫|² dμ ≤ Λ ‖u‖²` for every
 `u ∈ H`, and `J` is injective when `⟪u, b(·)⟫ = 0` almost everywhere only for `u = 0`.

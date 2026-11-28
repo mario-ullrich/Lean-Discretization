@@ -116,7 +116,9 @@ and bound the weighted sum for every function in the span of the second family f
 
 `∑ wᵢ |g(xᵢ)|² ≤ (1 + √((M-1)/n))² Λ · ‖c‖²`,
 
-where `c` is the coefficient vector of `g`.
+where `c` is the coefficient vector of `g`.  For `M < 1`, `Real.sqrt` of the negative number
+`(M-1)/n` is `0` and the upper constant is `Λ`; taking `M Λ = Tr J` for `Λ`, which is always
+admissible, gives the smaller constant `M Λ`.
 
 This is Corollary 4 of the paper, for finite families.  The hypothesis on the first family
 is that its members are linearly independent in `L₂(μ)`, that is, that its Gram matrix `I`

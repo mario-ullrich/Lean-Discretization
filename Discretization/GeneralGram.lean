@@ -159,7 +159,9 @@ with
 
 The first bound is the Loewner form of the paper's `(1 - √((m-1)/n))² λ_min(I)`.  There is
 no side condition: the edge cases of `m` and of `M` are covered by
-`Discretization.bss_generalized_of_gram_eq_one'`. -/
+`Discretization.bss_generalized_of_gram_eq_one'`.  For `M < 1`, `Real.sqrt` of the negative
+number `(M-1)/n` is `0` and the upper constant is `Λ`; taking `M Λ = Tr J` for `Λ`, admissible
+by `Matrix.PosSemidef.le_trace_smul_one`, gives the smaller constant `M Λ`. -/
 theorem bss_generalized [Nonempty ι] [Nonempty κ]
     {J : Matrix κ κ ℂ} (hJ : J.PosDef) {Λ : ℝ} (hΛ : 0 < Λ)
     (hJΛ : J ≤ Λ • (1 : Matrix κ κ ℂ)) {a : Ω → ι → ℂ} {b : Ω → κ → ℂ}
