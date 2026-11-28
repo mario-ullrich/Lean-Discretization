@@ -150,10 +150,20 @@ chosen for the mixture of the two measures. For `n = 2m` it gives
 ## Palomar registry
 
 The [Palomar registry](https://palomar-registry.org) re-checks a registered proof at a
-fixed commit. The sparsification theorem of Batson, Spielman and Srivastava is registered
-as [PALOMAR-2026-10-14-000002](https://palomar-registry.org/entry?id=PALOMAR-2026-10-14-000002&version=1),
-checked at commit
-[`209d4bf`](https://github.com/mario-ullrich/Lean-Discretization/tree/209d4bf72bec56fa7b181a24dacb8570b10a6986).
+fixed commit. Registered from this repository:
+
+* *The sparsification theorem of Batson, Spielman and Srivastava*,
+  [PALOMAR-2026-10-14-000002](https://palomar-registry.org/entry?id=PALOMAR-2026-10-14-000002&version=1),
+  checked at commit
+  [`209d4bf`](https://github.com/mario-ullrich/Lean-Discretization/tree/209d4bf72bec56fa7b181a24dacb8570b10a6986).
+* *The Kiefer–Wolfowitz theorem*,
+  [PALOMAR-2026-11-27-000081](https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000081&version=1),
+  checked at commit
+  [`e94ba1d`](https://github.com/mario-ullrich/Lean-Discretization/tree/e94ba1d25c20297bdfc8b59f26ae03f434ad18ef).
+* *One-sided discretization of L_p norms with equal weights*,
+  [PALOMAR-2026-11-27-000087](https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000087&version=1),
+  checked at commit
+  [`e94ba1d`](https://github.com/mario-ullrich/Lean-Discretization/tree/e94ba1d25c20297bdfc8b59f26ae03f434ad18ef).
 
 ## The proofs
 

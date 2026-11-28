@@ -31,8 +31,11 @@ exactly as it does without it. Build these modules with `lake build Palomar`.
 
 ## Entries
 
-`Palomar/BSS/` is registered as PALOMAR-2026-10-14-000002, version 1, checked at commit
-`209d4bf`. The other four entries are ready for submission.
+Three entries are registered, each in version 1: `Palomar/BSS/` as PALOMAR-2026-10-14-000002,
+checked at commit `209d4bf`, and `Palomar/KieferWolfowitz/` and
+`Palomar/OneSidedDiscretization/` as PALOMAR-2026-11-27-000081 and PALOMAR-2026-11-27-000087,
+both checked at commit `e94ba1d`. `Palomar/L2Discretization/` and
+`Palomar/UniformDiscretization/` are ready for submission.
 
 * `Palomar/BSS/`: the sparsification theorem of Batson, Spielman and Srivastava, the
   two-sided frame bound for a family whose Gram matrix is the identity and for finitely
