@@ -167,6 +167,14 @@ fixed commit. Registered from this repository:
   [PALOMAR-2026-11-27-000087](https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000087&version=1),
   checked at commit
   [`e94ba1d`](https://github.com/mario-ullrich/Lean-Discretization/tree/e94ba1d25c20297bdfc8b59f26ae03f434ad18ef).
+* *A discretization theorem of Batson, Spielman and Srivastava type*,
+  [PALOMAR-2026-11-28-000046](https://palomar-registry.org/entry?id=PALOMAR-2026-11-28-000046&version=1),
+  checked at commit
+  [`31f63a8`](https://github.com/mario-ullrich/Lean-Discretization/tree/31f63a8cdc17b1205bbe29341b493694a191f921).
+* *Discretization of the uniform norm with n ≥ m points*,
+  [PALOMAR-2026-11-28-000058](https://palomar-registry.org/entry?id=PALOMAR-2026-11-28-000058&version=1),
+  checked at commit
+  [`31f63a8`](https://github.com/mario-ullrich/Lean-Discretization/tree/31f63a8cdc17b1205bbe29341b493694a191f921).
 
 ## The proofs
 
